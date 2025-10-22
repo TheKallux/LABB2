@@ -29,7 +29,16 @@ public abstract class Enemy : LevelElement
 
     public override void Draw(bool isVisible, bool isDiscovered)
     {
-        if (!isVisible && !isDiscovered) return;
+        if (this is Snake)
+        {
+            if (isVisible || isDiscovered)
+            {
+                Console.SetCursorPosition(0, 24);
+                Console.Write($"DRAWING Snake at ({X},{Y}): isVisible={isVisible}, isDiscovered={isDiscovered}    ");
+            }
+        }
+
+        if (!isVisible) return;
         Console.SetCursorPosition(X, Y);
         Console.ForegroundColor = Color;
         Console.Write(Symbol);

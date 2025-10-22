@@ -17,8 +17,8 @@ public class Rat : Enemy
         Color = ConsoleColor.Red;
         Health = 10;
         Name = "Rat";
-        AttackDice = new Dice(1, 6, 1);  // 1d6+1
-        DefenceDice = new Dice(1, 6, 0);  // 1d6
+        AttackDice = new Dice(1, 6, 1);  
+        DefenceDice = new Dice(1, 6, 0); 
     }
 
     public override void Update(Player player, List<LevelElement> elements)

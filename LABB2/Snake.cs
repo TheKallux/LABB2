@@ -15,8 +15,8 @@ public class Snake : Enemy
         Color = ConsoleColor.Green;
         Health = 25;
         Name = "Snake";
-        AttackDice = new Dice(3, 4, 2);  // 3d4+2
-        DefenceDice = new Dice(1, 8, 0);  // 1d8
+        AttackDice = new Dice(3, 4, 2);  
+        DefenceDice = new Dice(1, 8, 0); 
     }
 
     public override void Update(Player player, List<LevelElement> elements)

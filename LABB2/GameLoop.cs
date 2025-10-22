@@ -71,7 +71,8 @@ public class GameLoop
             DrawPlayerHealth();
         }
     }
-    private void CheckPlayerInitiatedCombat()
+
+    private bool CheckPlayerInitiatedCombat()
     {
         List<Enemy> enemiesToRemove = new List<Enemy>();
         foreach (var element in level.Elements)
@@ -86,6 +87,8 @@ public class GameLoop
                     if (enemyDied)
                     {
                         enemiesToRemove.Add(enemy);
+                        Console.SetCursorPosition(enemy.X, enemy.Y);
+                        Console.Write(' ');
                     }
                     break;
                 }
@@ -97,11 +100,10 @@ public class GameLoop
             level.Elements.Remove(enemy);
         }
 
-        if (enemiesToRemove.Count > 0)
-        {
-            RedrawMap();
-        }
+
+        return enemiesToRemove.Count > 0;
     }
+
     private void CheckEnemyInitiatedCombat()
     {
         List<Enemy> enemiesToRemove = new List<Enemy>();
@@ -117,34 +119,19 @@ public class GameLoop
                     if (enemyDied)
                     {
                         enemiesToRemove.Add(enemy);
+                        Console.SetCursorPosition(enemy.X, enemy.Y);
+                        Console.Write(' ');
                     }
                     break;
                 }
             }
         }
+
         foreach (var enemy in enemiesToRemove)
         {
             level.Elements.Remove(enemy);
         }
 
-        if (enemiesToRemove.Count > 0)
-        {
-            RedrawMap();
-        }
-
-    }
-
-    private void RedrawMap()
-    {
-        Console.Clear();
-        level.UpdateDiscovered();
-        foreach (var element in level.Elements)
-        {
-            bool isVisible = level.IsVisible(element.X, element.Y);
-            bool isDiscovered = level.IsDiscovered(element.X, element.Y);
-            element.Draw(isVisible, isDiscovered);
-        }
-        DrawPlayerHealth();
     }
 
     private void DrawPlayerHealth()

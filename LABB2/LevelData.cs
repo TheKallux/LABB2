@@ -72,6 +72,7 @@ public class LevelData
             }
         }
         DiscoverStartArea(6);
+
     }
 
     private void DiscoverStartArea(int radius)
@@ -84,12 +85,24 @@ public class LevelData
                 int distance = Math.Abs(x - Player.X) + Math.Abs(y - Player.Y);
                 if (distance <= radius)
                 {
-                    discovered[x, y] = true;
+                    bool hasWall = false;
+                    foreach (var element in elements)
+                    {
+                        if (element is Wall && element.X == x && element.Y == y)
+                        {
+                            hasWall = true;
+                            break;
+                        }
+                    }
+
+                    if (hasWall)
+                    {
+                        discovered[x, y] = true;
+                    }
                 }
             }
         }
     }
-
     public bool IsVisible(int x, int y)
     {
         if (Player == null) return false;
@@ -105,7 +118,20 @@ public class LevelData
             {
                 if (IsVisible(x, y))
                 {
-                    discovered[x, y] = true;
+                    bool hasWall = false;
+                    foreach (var element in Elements)
+                    {
+                        if (element is Wall && element.X == x && element.Y == y)
+                        {
+                            hasWall = true;
+                            break;
+                        }
+                    }
+
+                    if (hasWall)
+                    {
+                        discovered[x, y] = true;
+                    }
                 }
             }
         }
