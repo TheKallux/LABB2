@@ -50,22 +50,31 @@ public class GameLoop
                 }
             }
             level.UpdateDiscovered();
+
             foreach (var kvp in oldPositions)
             {
                 var element = kvp.Key;
                 var oldPos = kvp.Value;
+
                 if (oldPos.X != element.X || oldPos.Y != element.Y)
                 {
                     Console.SetCursorPosition(oldPos.X, oldPos.Y);
                     Console.Write(' ');
                 }
+                else if (element is Enemy && !level.IsVisible(element.X, element.Y))
+                {
+                    Console.SetCursorPosition(element.X, element.Y);
+                    Console.Write(' ');
+                }
             }
+
             foreach (var element in level.Elements)
             {
                 bool isVisible = level.IsVisible(element.X, element.Y);
                 bool isDiscovered = level.IsDiscovered(element.X, element.Y);
                 element.Draw(isVisible, isDiscovered);
             }
+
             CheckPlayerInitiatedCombat();
             CheckEnemyInitiatedCombat();
             DrawPlayerHealth();
